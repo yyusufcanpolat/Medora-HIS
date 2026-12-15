@@ -1,0 +1,9 @@
+Test DICOM dosyalarının kaynağı (yalnız otomatik testlerde kullanılır, uygulamaya dahil değildir)
+
+jpegll.dcm      pydicom-data deposu, data_store/data/JPEG-LL.dcm (https://github.com/pydicom/pydicom-data, MIT lisansı).
+                Kamuya açık örnek dosya; hasta adı "CompressedSamples^NM1" (gerçek hasta bilgisi değildir).
+jpegll_raw.dcm  jpegll.dcm'nin DCMTK dcmdjpeg ile açılmış (sıkıştırmasız) referans kopyası.
+nm_*.dcm        jpegll_raw.dcm'nin DCMTK dcmcjpeg ile farklı öngörücülerle (+sv 1..7) ve nokta dönüşümüyle (+pt 2)
+                yeniden kodlanmış JPEG Lossless kopyaları; nm_pt2_raw.dcm, nm_pt2.dcm'nin DCMTK ile açılmış referansıdır.
+ct_j2k.dcm      fo-dicom deposu, Tests/FO-DICOM.Tests/Test Data/CT1_J2KI (https://github.com/fo-dicom/fo-dicom, MS-PL lisansı).
+                JPEG 2000 desteklenmediği için açık hata verildiğini doğrulamak amacıyla kullanılır.

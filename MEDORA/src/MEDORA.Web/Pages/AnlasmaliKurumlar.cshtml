@@ -1,0 +1,21 @@
+@page "/anlasmali-kurumlar"
+@model AnlasmaliKurumlarModel
+<section class="page-head">
+    <div class="wrap">
+        <nav class="crumbs"><a href="/">@Model.T("web.home")</a><span>/</span>@Model.PageTitle</nav>
+        <h1>@Model.PageTitle</h1>
+        <p class="lead">@Model.T("web.institutions.note", Model.Setting("hospital.phone"))</p>
+    </div>
+</section>
+<section class="section tight">
+    <div class="wrap">
+        <div class="inst-grid">
+        @foreach (DataRow r in Model.Items.Rows)
+        {
+            <div class="inst-card"><small>@Model.T("inst." + r["InstitutionType"])</small><b>@r["Name"]</b><span>@Model.Pick(r["DescriptionTr"], r["DescriptionEn"])</span></div>
+        }
+        </div>
+        @if (Model.Items.Rows.Count == 0) { <div class="alert info">@Model.T("web.list.empty")</div> }
+        <partial name="_ListPager" model="Model" />
+    </div>
+</section>

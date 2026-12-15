@@ -1,0 +1,8 @@
+@model MEDORA.Web.Infrastructure.MedoraPage
+<div class="pager" aria-label="@(Model.IsEn ? "Pagination" : "Sayfalama")">
+    @if (Model.Pg > 1) { <a class="btn btn-outline" href="@Model.PublicPageUrl(Model.Pg - 1, Model.Rows)">@Model.T("web.prev")</a> }
+    <span class="muted small">@(Model.IsEn ? "Page" : "Sayfa") @Model.Pg / @Model.ListPages · @Model.ListTotal @(Model.IsEn ? "records" : "kayıt")</span>
+    @if (Model.Pg < Model.ListPages) { <a class="btn btn-outline" href="@Model.PublicPageUrl(Model.Pg + 1, Model.Rows)">@Model.T("web.next")</a> }
+    <span class="muted small">@(Model.IsEn ? "Per page" : "Sayfa başına")</span>
+    @foreach (var n in new[] { 25, 50 }) { <a class="@(Model.Rows == n ? "btn btn-navy" : "btn btn-outline")" href="@Model.PublicPageUrl(1, n)">@n</a> }
+</div>

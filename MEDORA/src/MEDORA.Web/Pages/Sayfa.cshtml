@@ -1,0 +1,36 @@
+@page "/sayfa/{slug}"
+@model SayfaModel
+@{
+    var corporate = Model.Menu.Rows.Cast<DataRow>().ToList();
+    var parent = corporate.FirstOrDefault(r => r["ParentId"] == DBNull.Value && ((string)r["Url"]).StartsWith("/sayfa/hakkimizda"));
+    var siblings = parent == null ? new List<DataRow>() : corporate.Where(r => r["ParentId"] != DBNull.Value && (int)r["ParentId"] == (int)parent["Id"]).OrderBy(r => (int)r["SortOrder"]).ToList();
+    var here = "/sayfa/" + Model.Item.Slug;
+}
+<section class="page-head">
+    <div class="wrap">
+        <nav class="crumbs"><a href="/">@Model.T("web.home")</a><span>/</span>@Model.PageTitle</nav>
+        <h1>@Model.PageTitle</h1>
+    </div>
+</section>
+<section class="section tight">
+    <div class="wrap content-layout">
+        <article class="content">
+            @if (Photos.Media(Model.Item.ImageFile) is string img) { <img class="cover" src="@img" alt="@Model.Pick(Model.Item.AltTr, Model.Item.AltEn)" /> }
+            else if (Photos.ForPage((string)Model.Item.Slug) is string pimg) { <img class="cover" src="@pimg" alt="" /> }
+            @Model.Markup(Model.IsEn ? Model.Item.BodyEn : Model.Item.BodyTr)
+        </article>
+        <aside class="side-nav">
+            @if (siblings.Count > 0)
+            {
+                <h3>@Model.Pick(parent["LabelTr"], parent["LabelEn"])</h3>
+                <ul>
+                @foreach (var k in siblings) { <li><a href="@k["Url"]" class="@((string)k["Url"] == here ? "active" : "")">@Model.Pick(k["LabelTr"], k["LabelEn"])</a></li> }
+                </ul>
+            }
+            <div class="panel dark mini-cta">
+                <b>@Model.T("web.appt.helpTitle")</b>
+                <a class="btn btn-gold btn-block" href="/online-randevu">@Icons.Get("calendar")@Model.T("web.onlineAppointment")</a>
+            </div>
+        </aside>
+    </div>
+</section>

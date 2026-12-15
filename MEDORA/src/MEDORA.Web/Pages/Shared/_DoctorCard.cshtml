@@ -1,0 +1,13 @@
+@model DataRow
+@{
+    var M = MedoraPage.Of(Context);
+    var d = Model;
+}
+<article class="doc-card">
+    <a class="doc-mono" href="/doktorlar/@d["Id"]" aria-hidden="true" tabindex="-1">@Photos.Initials(d["FirstName"], d["LastName"])</a>
+    <div class="doc-body">
+        <small>@M.Pick(d["SpecTr"], d["SpecEn"])</small>
+        <b><a href="/doktorlar/@d["Id"]">@d["AcademicTitle"] @d["FirstName"] @d["LastName"]</a></b>
+        <a class="link-gold" href="/online-randevu?brans=@d["SpecialtyId"]&amp;hekim=@d["Id"]">@M.T("web.doctors.book") @Icons.Get("arrow")</a>
+    </div>
+</article>

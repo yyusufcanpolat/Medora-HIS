@@ -1,0 +1,173 @@
+[
+ {
+  "File": "ct_toraks.mrv",
+  "Kind": "Volume",
+  "Modality": "CT",
+  "BodyPart": "Toraks",
+  "Description": "Toraks BT (kontrastlı)",
+  "Source": "Slicer3D CTA-cardio örnek verisi (Steve Pieper), NiiVue örnek görüntüleri aracılığıyla",
+  "License": "3D Slicer örnek verisi (açık paylaşım)",
+  "Url": "https://github.com/neurolabusc/niivue-images"
+ },
+ {
+  "File": "ct_abdomen.mrv",
+  "Kind": "Volume",
+  "Modality": "CT",
+  "BodyPart": "Abdomen",
+  "Description": "Üst abdomen BT (kontrastlı)",
+  "Source": "Slicer3D CTA-cardio örnek verisi (Steve Pieper), NiiVue örnek görüntüleri aracılığıyla",
+  "License": "3D Slicer örnek verisi (açık paylaşım)",
+  "Url": "https://github.com/neurolabusc/niivue-images"
+ },
+ {
+  "File": "mr_beyin_t1.mrv",
+  "Kind": "Volume",
+  "Modality": "MR",
+  "BodyPart": "Beyin",
+  "Description": "Beyin MR T1 aksiyel",
+  "Source": "McCausland Center for Brain Imaging (Chris Rorden), NiiVue örnek görüntüleri",
+  "License": "CC BY-NC 4.0",
+  "Url": "https://github.com/neurolabusc/niivue-images"
+ },
+ {
+  "File": "mr_beyin_t2.mrv",
+  "Kind": "Volume",
+  "Modality": "MR",
+  "BodyPart": "Beyin",
+  "Description": "Beyin MR T2 aksiyel",
+  "Source": "McCausland Center for Brain Imaging (Chris Rorden), NiiVue örnek görüntüleri",
+  "License": "CC BY-NC 4.0",
+  "Url": "https://github.com/neurolabusc/niivue-images"
+ },
+ {
+  "File": "mr_beyin_gd.mrv",
+  "Kind": "Volume",
+  "Modality": "MR",
+  "BodyPart": "Beyin",
+  "Description": "Beyin MR kontrastlı T1",
+  "Source": "Skull-stripped Contrast-Enhanced MRI Datasets (figshare 7472168), NiiVue örnek görüntüleri",
+  "License": "CC BY 4.0",
+  "Url": "https://figshare.com/articles/dataset/Skull-stripped_Contrast-Enhanced_MRI_Datasets/7472168"
+ },
+ {
+  "File": "cr_akciger_01.png",
+  "Kind": "Projection",
+  "Modality": "CR",
+  "BodyPart": "Akciğer",
+  "Description": "Akciğer grafisi (PA)",
+  "Finding": "No Finding",
+  "Source": "COVID-19 Image Data Collection (Cohen ve ark.), kaynak: https://github.com/ml-workgroup/covid-19-image-repository DOI 10.6084/m9.figshare.12275009",
+  "License": "CC BY 3.0",
+  "Url": "https://github.com/ieee8023/covid-chestxray-dataset"
+ },
+ {
+  "File": "cr_akciger_02.png",
+  "Kind": "Projection",
+  "Modality": "CR",
+  "BodyPart": "Akciğer",
+  "Description": "Akciğer grafisi (PA)",
+  "Finding": "No Finding",
+  "Source": "COVID-19 Image Data Collection (Cohen ve ark.), kaynak: https://github.com/ml-workgroup/covid-19-image-repository DOI 10.6084/m9.figshare.12275009",
+  "License": "CC BY 3.0",
+  "Url": "https://github.com/ieee8023/covid-chestxray-dataset"
+ },
+ {
+  "File": "cr_akciger_03.png",
+  "Kind": "Projection",
+  "Modality": "CR",
+  "BodyPart": "Akciğer",
+  "Description": "Akciğer grafisi (PA)",
+  "Finding": "Pneumonia/Fungal/Pneumocystis",
+  "Source": "COVID-19 Image Data Collection (Cohen ve ark.), kaynak: https://radiopaedia.org/cases/pneumocystis-pneumonia-1",
+  "License": "CC BY",
+  "Url": "https://github.com/ieee8023/covid-chestxray-dataset"
+ },
+ {
+  "File": "cr_akciger_04.png",
+  "Kind": "Projection",
+  "Modality": "CR",
+  "BodyPart": "Akciğer",
+  "Description": "Akciğer grafisi (PA)",
+  "Finding": "Pneumonia",
+  "Source": "COVID-19 Image Data Collection (Cohen ve ark.), kaynak: https://en.wikipedia.org/wiki/File:ARDSSevere.png",
+  "License": "CC BY-SA",
+  "Url": "https://github.com/ieee8023/covid-chestxray-dataset"
+ },
+ {
+  "File": "cr_akciger_05.png",
+  "Kind": "Projection",
+  "Modality": "CR",
+  "BodyPart": "Akciğer",
+  "Description": "Akciğer grafisi (PA)",
+  "Finding": "Pneumonia/Viral/COVID-19",
+  "Source": "COVID-19 Image Data Collection (Cohen ve ark.), kaynak: https://github.com/ml-workgroup/covid-19-image-repository DOI 10.6084/m9.figshare.12275009",
+  "License": "CC BY 3.0",
+  "Url": "https://github.com/ieee8023/covid-chestxray-dataset"
+ },
+ {
+  "File": "cr_akciger_06.png",
+  "Kind": "Projection",
+  "Modality": "CR",
+  "BodyPart": "Akciğer",
+  "Description": "Akciğer grafisi (PA)",
+  "Finding": "Pneumonia/Viral/COVID-19",
+  "Source": "COVID-19 Image Data Collection (Cohen ve ark.), kaynak: https://github.com/ml-workgroup/covid-19-image-repository DOI 10.6084/m9.figshare.12275009",
+  "License": "CC BY 3.0",
+  "Url": "https://github.com/ieee8023/covid-chestxray-dataset"
+ },
+ {
+  "File": "cr_akciger_07.png",
+  "Kind": "Projection",
+  "Modality": "CR",
+  "BodyPart": "Akciğer",
+  "Description": "Akciğer grafisi (PA)",
+  "Finding": "Pneumonia/Viral/COVID-19",
+  "Source": "COVID-19 Image Data Collection (Cohen ve ark.), kaynak: https://github.com/ml-workgroup/covid-19-image-repository DOI 10.6084/m9.figshare.12275009",
+  "License": "CC BY 3.0",
+  "Url": "https://github.com/ieee8023/covid-chestxray-dataset"
+ },
+ {
+  "File": "cr_akciger_08.png",
+  "Kind": "Projection",
+  "Modality": "CR",
+  "BodyPart": "Akciğer",
+  "Description": "Akciğer grafisi (PA)",
+  "Finding": "Pneumonia/Viral/COVID-19",
+  "Source": "COVID-19 Image Data Collection (Cohen ve ark.), kaynak: https://github.com/ml-workgroup/covid-19-image-repository DOI 10.6084/m9.figshare.12275009",
+  "License": "CC BY 3.0",
+  "Url": "https://github.com/ieee8023/covid-chestxray-dataset"
+ },
+ {
+  "File": "cr_akciger_09.png",
+  "Kind": "Projection",
+  "Modality": "CR",
+  "BodyPart": "Akciğer",
+  "Description": "Akciğer grafisi (PA)",
+  "Finding": "Pneumonia/Viral/COVID-19",
+  "Source": "COVID-19 Image Data Collection (Cohen ve ark.), kaynak: https://github.com/ml-workgroup/covid-19-image-repository DOI 10.6084/m9.figshare.12275009",
+  "License": "CC BY 3.0",
+  "Url": "https://github.com/ieee8023/covid-chestxray-dataset"
+ },
+ {
+  "File": "cr_akciger_10.png",
+  "Kind": "Projection",
+  "Modality": "CR",
+  "BodyPart": "Akciğer",
+  "Description": "Akciğer grafisi (PA)",
+  "Finding": "Pneumonia/Viral/COVID-19",
+  "Source": "COVID-19 Image Data Collection (Cohen ve ark.), kaynak: https://github.com/ml-workgroup/covid-19-image-repository DOI 10.6084/m9.figshare.12275009",
+  "License": "CC BY 3.0",
+  "Url": "https://github.com/ieee8023/covid-chestxray-dataset"
+ },
+ {
+  "File": "cr_akciger_11.png",
+  "Kind": "Projection",
+  "Modality": "CR",
+  "BodyPart": "Akciğer",
+  "Description": "Akciğer grafisi (PA)",
+  "Finding": "Pneumonia/Viral/COVID-19",
+  "Source": "COVID-19 Image Data Collection (Cohen ve ark.), kaynak: https://github.com/ml-workgroup/covid-19-image-repository DOI 10.6084/m9.figshare.12275009",
+  "License": "CC BY 3.0",
+  "Url": "https://github.com/ieee8023/covid-chestxray-dataset"
+ }
+]

@@ -1,0 +1,40 @@
+# Derleme çıktıları
+bin/
+obj/
+app/
+*.user
+.vs/
+# Çalışma verisi: şifreli dosyalar, anahtarlar, yedekler, gizli kullanıcı listesi
+data/
+private/
+keys/
+*.key
+*.bak
+*.medbak
+*.mdrbak
+# Gizli hesap listesi (geçici parolalar içerir) — ASLA yüklenmez
+MEDORA_Kullanici_Listesi.xlsx
+KULLANICILAR*.txt
+**/MEDORA_Kullanici_Listesi*.xlsx
+# Günlükler ve test çıktıları
+logs/
+TestResults/
+*.trx
+# Yerel ortam / kimlik bilgileri
+.env
+*.local.json
+appsettings.Development.json
+
+# Projeye ait yerel SQL dosyalari (kaynak paketine veya GitHub'a girmemeli)
+*.mdf
+*.ldf
+*.ndf
+
+# Yerel medoraDB motor surumu
+Database/medoraDB.engine
+Database/medoraDB.engine.*.tmp
+
+Database/medoraDB.instance
+
+# Sadece özel eğitim tesliminde bulunacak hesap listeleri
+Kullanici_Listesi/

@@ -1,0 +1,6 @@
+<Project>
+  <!-- .NET 8 hedeflenir; bilgisayarda yalnız daha yeni bir .NET (9, 10, 11) varsa uygulamalar onunla çalışır (ana sürüm ileri sarma). -->
+  <PropertyGroup>
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+</Project>

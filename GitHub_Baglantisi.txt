@@ -1,0 +1,5 @@
+MEDORA – GitHub proje deposu
+https://github.com/yyusufcanpolat/Medora-HIS
+
+GitHub reposunun kökünde README.md görünmelidir. Numaralı klasörün içeriğini repo köküne yerleştirin; MEDORA klasörü, README ve görsel yolları birlikte korunmalıdır.
+Sınıf içi eğitim hesabı listelerini, çalışma verilerini, veritabanı yedeklerini ve anahtarları yüklemeyin. Bu paket sabit eğitim hesapları içerdiğinden repo erişimini proje grubu ve öğretim görevlisiyle sınırlayın.

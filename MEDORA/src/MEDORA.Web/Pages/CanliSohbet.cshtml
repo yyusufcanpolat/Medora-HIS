@@ -1,0 +1,16 @@
+@page "/canli-sohbet"
+@model CanliSohbetModel
+<section class="page-head slim">
+    <div class="wrap">
+        <p class="eyebrow">@Model.T("web.chat.eyebrow")</p>
+        <h1>@Model.T("web.chat.title")</h1>
+        <p class="lead">@Model.T("web.chat.lead")</p>
+    </div>
+</section>
+<section class="section">
+    <div class="wrap narrow">
+        @if (!string.IsNullOrEmpty(Model.Error)) { <div class="alert err" role="alert">@Model.Error</div> }
+        @{ ViewData["ChatInline"] = true; }
+        <partial name="_Chat" model="Model" view-data="ViewData" />
+    </div>
+</section>

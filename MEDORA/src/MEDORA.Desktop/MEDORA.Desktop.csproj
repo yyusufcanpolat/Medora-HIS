@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms Condition="'$(OS)' == 'Windows_NT'">true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Assets\medora.ico</ApplicationIcon>
+    <AssemblyTitle>MEDORA</AssemblyTitle>
+    <Product>MEDORA</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\medora.ico" LogicalName="medora.ico" />
+    <EmbeddedResource Include="Assets\chat.wav" LogicalName="medora.chat.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MEDORA.Core\MEDORA.Core.csproj" />
+    <ProjectReference Include="..\MEDORA.Data\MEDORA.Data.csproj" />
+  </ItemGroup>
+  <!-- Linux CI only: the Linux SDK has no WindowsDesktop SDK targets, so reference the framework directly. -->
+  <ItemGroup Condition="'$(OS)' != 'Windows_NT'">
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <Using Include="System.Windows.Forms" />
+    <Using Include="System.Drawing" />
+  </ItemGroup>
+</Project>

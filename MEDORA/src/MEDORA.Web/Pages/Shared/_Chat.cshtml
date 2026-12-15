@@ -1,0 +1,64 @@
+@model MedoraPage
+@{
+    var inline = ViewData["ChatInline"] as bool? == true;
+    var page = Model as CanliSohbetModel;
+    var active = Model.HasChat && !(page?.Closed ?? false);
+    if (page != null && page.Messages == null) active = false;
+}
+<div class="chat @(inline ? "chat-inline" : "")" data-chat-widget data-active="@(active ? "1" : "0")" data-interval="@MEDORA.Data.Services.SupportService.PollIntervalSeconds"
+     data-ws="@MEDORA.Web.SupportSocket.Path" data-you="@Model.T("web.chat.you")" data-team="@Model.T("web.chat.team")"
+     data-live="@Model.T("web.chat.live")" data-fallback="@Model.T("web.chat.online")" data-reconnecting="@Model.T("web.chat.reconnecting")"
+     data-offline="@Model.T("web.chat.offline")" data-closed="@Model.T("web.chat.closed")">
+    @if (!inline)
+    {
+        <button class="chat-fab" type="button" data-chat-toggle aria-expanded="false" aria-controls="chatPanel">
+            @Icons.Get("chat")<span>@Model.T("web.chat.title")</span>
+        </button>
+    }
+    <section id="chatPanel" class="chat-panel" @(inline ? "" : "hidden") aria-label="@Model.T("web.chat.title")">
+        <header class="chat-head">
+            <span class="chat-avatar">@Icons.Get("chat")</span>
+            <div><b>@Model.T("web.chat.head")</b><small data-status>@Model.T("web.chat.online")</small></div>
+            @if (!inline) { <button type="button" class="chat-x" data-chat-toggle aria-label="@Model.T("web.close")">×</button> }
+        </header>
+        @if (page?.Closed == true) { <div class="alert info chat-note">@Model.T("web.chat.closed")</div> }
+        <div class="chat-start" data-chat-start @(active ? "hidden" : "")>
+            <p class="chat-lead">@Model.T("web.chat.startLead")</p>
+            <form method="post" asp-page="/CanliSohbet" asp-page-handler="Start" data-chat-start-form>
+                <div class="chat-row">
+                    <label>@Model.T("web.form.fullName")<input name="Name" required maxlength="100" autocomplete="name" /></label>
+                    <label>@Model.T("web.form.phoneOptional")<input name="Phone" type="tel" maxlength="20" autocomplete="tel" placeholder="05xx xxx xx xx" /></label>
+                </div>
+                <label>@Model.T("web.chat.topic")
+                    <select name="Topic">
+                        @foreach (var t in CanliSohbetModel.Topics) { <option value="@t">@Model.T("web.chat.topic." + t)</option> }
+                    </select>
+                </label>
+                <label>@Model.T("web.chat.firstMessage")<textarea name="Text" required maxlength="2000" rows="2"></textarea></label>
+                <p class="fine">@Model.T("web.form.privacy") <a href="/sayfa/kvkk">@Model.T("web.footer.privacy")</a></p>
+                <p class="chat-error" role="alert" hidden></p>
+                <button class="btn btn-gold btn-block" type="submit">@Model.T("web.chat.start")</button>
+            </form>
+        </div>
+        <div class="chat-conv" data-chat-conv @(active ? "" : "hidden")>
+            <div class="chat-log" aria-live="polite">
+                @if (page?.Messages != null)
+                {
+                    foreach (DataRow m in page.Messages.Rows)
+                    {
+                        var mine = (string)m["SenderKind"] == "Visitor";
+                        <div class="msg @(mine ? "me" : "them")" data-id="@m["Id"]">@m["Text"]<small>@(mine ? Model.T("web.chat.you") : m["SenderName"]) · @Model.DateTimeText(m["At"])</small></div>
+                    }
+                }
+            </div>
+            <p class="chat-error" role="alert" hidden></p>
+            <form method="post" asp-page="/CanliSohbet" asp-page-handler="Send" class="chat-send" data-chat-send-form autocomplete="off">
+                <input name="Text" maxlength="2000" required aria-label="@Model.T("web.chat.placeholder")" placeholder="@Model.T("web.chat.placeholder")" />
+                <button class="btn btn-gold" type="submit">@Model.T("web.chat.send")</button>
+            </form>
+            <form method="post" asp-page="/CanliSohbet" asp-page-handler="Close" class="chat-end" data-chat-close-form>
+                <button class="link" type="submit">@Model.T("web.chat.end")</button>
+            </form>
+        </div>
+    </section>
+</div>

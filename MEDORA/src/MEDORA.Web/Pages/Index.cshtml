@@ -1,0 +1,143 @@
+@page
+@model IndexModel
+@{
+    ViewData["Hero"] = true;
+    var culture = Model.Culture;
+    string N(object v) => Convert.ToInt32(v).ToString("N0", culture);
+    var phone = Model.Setting("hospital.phone");
+}
+<section class="hero">
+    <div class="wrap hero-in">
+        <p class="eyebrow light">@Model.T("web.hero.eyebrow")</p>
+        <h1>@Model.T("web.hero.title1")<br /><em>@Model.T("web.hero.title2")</em></h1>
+        <p class="lead">@Model.T("web.hero.lead")</p>
+        <div class="cta">
+            <a class="btn btn-gold btn-lg" href="/online-randevu">@Icons.Get("calendar")@Model.T("web.hero.cta.appt")</a>
+            <a class="btn btn-ghost btn-lg" href="tel:@(new string(phone.Where(char.IsDigit).ToArray()))">@Icons.Get("phone")@phone</a>
+        </div>
+    </div>
+</section>
+
+<section class="wrap actions-strip" aria-label="@Model.T("web.actions.title")">
+    <a class="action" href="/online-randevu">
+        <span class="ic">@Icons.Get("calendar")</span>
+        <span><b>@Model.T("web.actions.appt.t")</b><small>@Model.T("web.actions.appt.d")</small></span>
+    </a>
+    <a class="action" href="/iletisim#geri-arama">
+        <span class="ic">@Icons.Get("phone")</span>
+        <span><b>@Model.T("web.callback.title")</b><small>@Model.T("web.actions.callback.d")</small></span>
+    </a>
+    <a class="action" href="/canli-sohbet" data-chat-open>
+        <span class="ic">@Icons.Get("chat")</span>
+        <span><b>@Model.T("web.chat.title")</b><small>@Model.T("web.actions.chat.d")</small></span>
+    </a>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="sec-head">
+            <div><p class="eyebrow">@Model.T("web.units.eyebrow")</p><h2>@Model.T("web.units.title")</h2></div>
+            <a class="more" href="/birimler">@Model.T("web.units.all", Model.UnitCount) @Icons.Get("arrow")</a>
+        </div>
+        <div class="units-grid">
+        @foreach (var u in Model.Units)
+        {
+            <a class="unit-card" href="/birimler/@(((string)u["Code"]).ToLowerInvariant())">
+                <img src="@Photos.ForSpecialty(u)" alt="" loading="lazy" width="600" height="400" />
+                <span class="unit-body"><b>@Model.Pick(u["NameTr"], u["NameEn"])</b><small>@Model.Pick(u["DescriptionTr"], u["DescriptionEn"])</small></span>
+            </a>
+        }
+        </div>
+    </div>
+</section>
+
+<section class="section ivory">
+    <div class="wrap split">
+        <div class="split-img"><img src="@Photos.Lobby" alt="@Model.T("web.about.imageAlt")" loading="lazy" width="700" height="466" /></div>
+        <div class="split-text">
+            <p class="eyebrow">@Model.T("web.about.eyebrow")</p>
+            <h2>@Model.T("web.about.title")</h2>
+            <p>@Model.T("web.about.text")</p>
+            <dl class="stats">
+                <div><dt>@N(Model.Stats.Doctors)</dt><dd>@Model.T("web.stat.doctors")</dd></div>
+                <div><dt>@N(Model.Stats.Specialties)</dt><dd>@Model.T("web.stat.units")</dd></div>
+                <div><dt>@N(Model.Stats.Beds)</dt><dd>@Model.T("web.stat.beds")</dd></div>
+                <div><dt>7/24</dt><dd>@Model.T("web.stat.er")</dd></div>
+            </dl>
+            <a class="btn btn-outline" href="/sayfa/hakkimizda">@Model.T("web.about.more") @Icons.Get("arrow")</a>
+        </div>
+    </div>
+</section>
+
+<section class="section facilities" aria-labelledby="fac-title">
+    <div class="wrap">
+        <div class="sec-head center">
+            <div><p class="eyebrow">@Model.T("web.fac.eyebrow")</p><h2 id="fac-title">@Model.T("web.fac.title")</h2><p class="lead">@Model.T("web.fac.lead")</p></div>
+        </div>
+        <div class="fac-grid">
+            @foreach (var (img, key) in new[] { ("hasta-odasi-2", "rooms"), ("ameliyathane", "or"), ("yogun-bakim", "icu"), ("mr-goruntuleme", "imaging"), ("laboratuvar", "lab") })
+            {
+                <figure class="fac fac-@key">
+                    <img src="/img/foto/@(img).jpg" alt="@Model.T("web.fac." + key)" loading="lazy" />
+                    <figcaption><b>@Model.T("web.fac." + key)</b><span>@Model.T("web.fac." + key + ".text")</span></figcaption>
+                </figure>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="sec-head">
+            <div><p class="eyebrow">@Model.T("web.doctors.eyebrow")</p><h2>@Model.T("web.doctors.title")</h2></div>
+            <a class="more" href="/doktorlar">@Model.T("web.doctors.all") @Icons.Get("arrow")</a>
+        </div>
+        <div class="doctor-grid">
+        @foreach (DataRow d in Model.Doctors.Rows)
+        {
+            <partial name="_DoctorCard" model="d" view-data="ViewData" />
+        }
+        </div>
+    </div>
+</section>
+
+@if (Model.Articles.Rows.Count > 0)
+{
+<section class="section ivory">
+    <div class="wrap">
+        <div class="sec-head">
+            <div><p class="eyebrow">@Model.T("web.guide.eyebrow")</p><h2>@Model.T("web.guide.title")</h2></div>
+            <a class="more" href="/saglik-rehberi">@Model.T("web.guide.all") @Icons.Get("arrow")</a>
+        </div>
+        <div class="post-grid">
+        @foreach (DataRow a in Model.Articles.Rows)
+        {
+            <a class="post-card" href="/saglik-rehberi/@a["Slug"]">
+                <img src="@Photos.ForPost(a)" alt="" loading="lazy" width="600" height="400" />
+                <span class="post-body"><small>@Model.Date(a["PublishedAt"])</small><b>@Model.Pick(a["TitleTr"], a["TitleEn"])</b><span>@Model.Pick(a["SummaryTr"], a["SummaryEn"])</span></span>
+            </a>
+        }
+        </div>
+    </div>
+</section>
+}
+
+<section class="band">
+    <div class="wrap band-in">
+        <div>
+            <p class="eyebrow light">@Model.T("web.callback.eyebrow")</p>
+            <h2>@Model.T("web.callback.title")</h2>
+            <p>@Model.T("web.callback.lead")</p>
+        </div>
+        <form class="band-form" method="post" asp-page="/Iletisim" asp-page-handler="Callback">
+            <input type="hidden" name="CbDepartment" value="Appointments" />
+            <input type="hidden" name="CbTime" value="Any" />
+            <label class="sr" for="cbName">@Model.T("web.form.fullName")</label>
+            <input id="cbName" name="CbName" required maxlength="100" placeholder="@Model.T("web.form.fullName")" autocomplete="name" />
+            <label class="sr" for="cbPhone">@Model.T("web.form.phone")</label>
+            <input id="cbPhone" name="CbPhone" type="tel" required maxlength="20" placeholder="05xx xxx xx xx" autocomplete="tel" />
+            <button class="btn btn-gold" type="submit">@Model.T("web.callback.submit")</button>
+            <p class="fine light">@Model.T("web.form.privacy") <a href="/sayfa/kvkk">@Model.T("web.footer.privacy")</a></p>
+        </form>
+    </div>
+</section>

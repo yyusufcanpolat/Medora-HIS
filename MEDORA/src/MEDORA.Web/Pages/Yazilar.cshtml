@@ -1,0 +1,50 @@
+@page "/saglik-rehberi/{slug?}"
+@model YazilarModel
+@{ var listTitle = Model.Kind == "Announcement" ? Model.T("web.news.title") : Model.T("web.guide.title"); }
+<section class="page-head">
+    <div class="wrap">
+        <nav class="crumbs"><a href="/">@Model.T("web.home")</a><span>/</span>@if (Model.Item != null) { <a href="@Model.Base">@listTitle</a><span>/</span> }@Model.PageTitle</nav>
+        <h1>@Model.PageTitle</h1>
+        @if (Model.Item == null) { <p class="lead">@(Model.Kind == "Announcement" ? Model.T("web.news.sub") : Model.T("web.guide.sub"))</p> }
+    </div>
+</section>
+<section class="section tight">
+<div class="wrap">
+@if (Model.Item == null)
+{
+    <div class="post-grid">
+    @foreach (DataRow n in Model.Items.Rows)
+    {
+        <a class="post-card" href="@Model.Base/@n["Slug"]">
+            <img src="@Photos.ForPost(n)" alt="" loading="lazy" width="600" height="400" />
+            <span class="post-body"><small>@Model.Date(n["PublishedAt"])</small><b>@Model.Pick(n["TitleTr"], n["TitleEn"])</b><span>@Model.Pick(n["SummaryTr"], n["SummaryEn"])</span></span>
+        </a>
+    }
+    </div>
+    @if (Model.Items.Rows.Count == 0) { <div class="alert info">@Model.T("web.list.empty")</div> }
+    <partial name="_ListPager" model="Model" />
+}
+else
+{
+    var it = Model.Item;
+    <div class="content-layout">
+        <article class="content">
+            <p class="muted small">@Model.Date(it.PublishedAt)</p>
+            @if (Photos.Media(it.ImageFile) is string img) { <img class="cover" src="@img" alt="@Model.Pick(it.AltTr, it.AltEn)" /> }
+            else { <img class="cover" src="@Photos.ForCategory((string)it.Category)" alt="" /> }
+            @Model.Markup(Model.IsEn ? it.BodyEn : it.BodyTr)
+        </article>
+        <aside class="side-nav">
+            <h3>@listTitle</h3>
+            <ul>
+            @foreach (DataRow o in Model.Others.Rows) { <li><a href="@Model.Base/@o["Slug"]">@Model.Pick(o["TitleTr"], o["TitleEn"])</a></li> }
+            </ul>
+            <div class="panel dark mini-cta">
+                <b>@Model.T("web.appt.helpTitle")</b>
+                <a class="btn btn-gold btn-block" href="/online-randevu">@Icons.Get("calendar")@Model.T("web.onlineAppointment")</a>
+            </div>
+        </aside>
+    </div>
+}
+</div>
+</section>

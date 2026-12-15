@@ -1,0 +1,54 @@
+@page "/birimler/{code?}"
+@model BirimlerModel
+@if (Model.Unit == null)
+{
+    <section class="page-head">
+        <div class="wrap">
+            <nav class="crumbs"><a href="/">@Model.T("web.home")</a><span>/</span>@Model.PageTitle</nav>
+            <p class="eyebrow">@Model.T("web.units.eyebrow")</p>
+            <h1>@Model.PageTitle</h1>
+            <p class="lead">@Model.T("web.units.sub")</p>
+        </div>
+    </section>
+    <section class="section">
+        <div class="wrap">
+            <div class="units-grid">
+            @foreach (DataRow u in Model.Units.Rows)
+            {
+                <a class="unit-card" href="/birimler/@(((string)u["Code"]).ToLowerInvariant())">
+                    <img src="@Photos.ForSpecialty(u)" alt="" loading="lazy" width="600" height="400" />
+                    <span class="unit-body"><b>@Model.Pick(u["NameTr"], u["NameEn"])</b><small>@Model.T("web.unit.doctors", u["Doctors"])</small></span>
+                </a>
+            }
+            </div>
+            <partial name="_ListPager" model="Model" />
+        </div>
+    </section>
+}
+else
+{
+    var u = Model.Unit;
+    <section class="page-hero" style="background-image:linear-gradient(90deg,rgba(14,26,43,.92),rgba(14,26,43,.55)),url('@Photos.ForSpecialty(u)')">
+        <div class="wrap">
+            <nav class="crumbs light"><a href="/">@Model.T("web.home")</a><span>/</span><a href="/birimler">@Model.T("web.units.title")</a><span>/</span>@Model.PageTitle</nav>
+            <h1>@Model.PageTitle</h1>
+            <p class="lead">@Model.Pick(u["DescriptionTr"], u["DescriptionEn"])</p>
+            <a class="btn btn-gold" href="/online-randevu?brans=@u["Id"]">@Icons.Get("calendar")@Model.T("web.hero.cta.appt")</a>
+        </div>
+    </section>
+    <section class="section">
+        <div class="wrap">
+            <div class="sec-head"><div><p class="eyebrow">@Model.T("web.unit.teamEyebrow")</p><h2>@Model.T("web.unit.team")</h2></div></div>
+            @if (Model.Doctors.Rows.Count == 0) { <p class="muted">@Model.T("web.unit.noDoctors")</p> }
+            <div class="doctor-grid">
+            @foreach (DataRow d in Model.Doctors.Rows) { <partial name="_DoctorCard" model="d" view-data="ViewData" /> }
+            </div>
+            <partial name="_ListPager" model="Model" />
+            <aside class="note-card">
+                @Icons.Get("phone")
+                <div><b>@Model.T("web.unit.helpTitle")</b><span>@Model.T("web.unit.helpText", Model.Setting("hospital.phone"))</span></div>
+                <a class="btn btn-outline" href="/iletisim#geri-arama">@Model.T("web.callback.title")</a>
+            </aside>
+        </div>
+    </section>
+}

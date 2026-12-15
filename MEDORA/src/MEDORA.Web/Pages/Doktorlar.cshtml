@@ -1,0 +1,68 @@
+@page "/doktorlar/{id:int?}"
+@model DoktorlarModel
+@if (Model.Doctor == null)
+{
+    <section class="page-head">
+        <div class="wrap">
+            <nav class="crumbs"><a href="/">@Model.T("web.home")</a><span>/</span>@Model.PageTitle</nav>
+            <p class="eyebrow">@Model.T("web.doctors.eyebrow")</p>
+            <h1>@Model.PageTitle</h1>
+            <p class="lead">@Model.T("web.doctors.sub")</p>
+        </div>
+    </section>
+    <section class="section">
+        <div class="wrap">
+            <form class="filter-bar" method="get" action="/doktorlar">
+                <label>@Model.T("web.doctors.filterSpec")
+                    <select name="brans">
+                        <option value="">@Model.T("web.doctors.allUnits")</option>
+                        @foreach (DataRow u in Model.Units.Rows) { <option value="@u["Id"]" selected="@(Model.Brans == (int)u["Id"])">@Model.Pick(u["NameTr"], u["NameEn"])</option> }
+                    </select>
+                </label>
+                <label>@Model.T("web.doctors.filterName")<input name="q" value="@Model.Q" maxlength="60" /></label>
+                <input type="hidden" name="rows" value="@Model.Rows" />
+                <button class="btn btn-navy" type="submit">@Model.T("web.doctors.filter")</button>
+            </form>
+            <p class="muted small">@Model.T("web.doctors.count", Model.ListTotal)</p>
+            <div class="doctor-grid">
+            @foreach (DataRow d in Model.Doctors.Rows) { <partial name="_DoctorCard" model="d" view-data="ViewData" /> }
+            </div>
+            @if (Model.Doctors.Rows.Count == 0) { <div class="alert info">@Model.T("web.doctors.none")</div> }
+            <partial name="_ListPager" model="Model" />
+        </div>
+    </section>
+}
+else
+{
+    var d = Model.Doctor;
+    <section class="page-head">
+        <div class="wrap">
+            <nav class="crumbs"><a href="/">@Model.T("web.home")</a><span>/</span><a href="/doktorlar">@Model.T("web.doctors.title")</a><span>/</span>@Model.PageTitle</nav>
+        </div>
+    </section>
+    <section class="section tight">
+        <div class="wrap doctor-detail">
+            <div class="doctor-profile">
+                <span class="doc-mono xl" aria-hidden="true">@Photos.Initials(d.FirstName, d.LastName)</span>
+                <p class="eyebrow"><a href="/birimler">@Model.Pick(d.SpecTr, d.SpecEn)</a></p>
+                <h1>@Model.PageTitle</h1>
+                <div class="doc-bio">
+                    @foreach (var para in ((string)Model.Pick(d.BioTr, d.BioEn) ?? "").Split("\n\n", StringSplitOptions.RemoveEmptyEntries)) { <p>@para</p> }
+                </div>
+                <a class="btn btn-gold" href="/online-randevu?brans=@d.SpecialtyId&amp;hekim=@d.Id">@Icons.Get("calendar")@Model.T("web.hero.cta.appt")</a>
+            </div>
+            <div class="panel">
+                <h2>@Model.T("web.doctor.nextSlots")</h2>
+                <p class="muted small">@Model.T("web.doctor.slotHint")</p>
+                @if (Model.Upcoming.Count == 0) { <p class="muted">@Model.T("web.doctor.noSlots")</p> }
+                @foreach (var day in Model.Upcoming)
+                {
+                    <h3 class="day-title">@day.Day.ToString("dddd, d MMMM", Model.Culture)</h3>
+                    <div class="slots">
+                    @foreach (var s in day.Slots) { <a class="slot free" href="/online-randevu?brans=@d.SpecialtyId&amp;hekim=@d.Id&amp;gun=@day.Day.ToString("yyyy-MM-dd")&amp;saat=@s.StartLocal.ToString("HH:mm")#talep">@s.Label</a> }
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

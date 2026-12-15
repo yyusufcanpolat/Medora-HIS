@@ -1,0 +1,15 @@
+@page "/hata"
+@model HataModel
+@{ Layout = null; }
+<!doctype html>
+<html lang="@Model.Lang"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>@Model.PageTitle | MEDORA</title><link rel="stylesheet" href="/css/site.css"/></head><body>
+<section class="section error-page">
+    <div class="wrap narrow">
+        <p class="eyebrow">@(Model.Code)</p>
+        <h1>@Model.PageTitle</h1>
+        <p class="lead">@(Model.Code == 404 ? Model.T("web.notFound.text") : Model.Code == 400 ? Model.T("web.antiforgery") : Model.Code == 429 ? Model.T("web.form.tooMany") : Model.T("web.error.text"))</p>
+        <p><a class="btn btn-gold" href="/">@Model.T("web.home")</a> <a class="btn btn-outline" href="/iletisim">@Model.T("web.contact.title")</a></p>
+    </div>
+</section>
+
+</body></html>

@@ -1,0 +1,14 @@
+{
+  "Server": "(localdb)\\MEDORA2022",
+  "ProjectDatabase": true,
+  "Database": "medoraDB",
+  "IntegratedSecurity": true,
+  "SqlUser": null,
+  "DataDirectory": "..\\data",
+  "WebPort": 5080,
+  "ConnectTimeoutSeconds": 15,
+  "BackupRetentionCount": 14,
+  "RequireTrustedSqlCertificate": false,
+  "SqlBackupServerPath": "",
+  "SqlBackupLocalPath": ""
+}

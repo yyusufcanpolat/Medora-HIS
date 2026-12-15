@@ -1,0 +1,165 @@
+@page "/online-randevu"
+@model OnlineRandevuModel
+@{
+    var phone = Model.Setting("hospital.phone");
+    int step = Model.Brans == null ? 1 : Model.Hekim == null ? 2 : Model.Selected == null ? 3 : 4;
+}
+<section class="page-head">
+    <div class="wrap">
+        <nav class="crumbs"><a href="/">@Model.T("web.home")</a><span>/</span>@Model.PageTitle</nav>
+        <p class="eyebrow">@Model.T("web.appt.eyebrow")</p>
+        <h1>@Model.PageTitle</h1>
+        <p class="lead">@Model.T("web.appt.lead")</p>
+    </div>
+</section>
+<section class="section tight" id="talep">
+    <div class="wrap appt">
+    @if (Model.Done)
+    {
+        <div class="done-card" role="status">
+            <span class="done-ic">@Icons.Get("phone")</span>
+            <h2>@Model.T("web.appt.doneTitle")</h2>
+            <p class="lead">@Model.T("web.appt.doneText")</p>
+            <dl class="summary">
+                <div><dt>@Model.T("web.appt.doctor")</dt><dd>@Model.DoneDoctor</dd></div>
+                <div><dt>@Model.T("web.appt.when")</dt><dd>@Model.DoneWhen</dd></div>
+                <div><dt>@Model.T("web.form.phone")</dt><dd>@Model.DonePhone</dd></div>
+                <div><dt>@Model.T("web.appt.ref")</dt><dd>#@Model.DoneRef</dd></div>
+            </dl>
+            <p class="muted small">@Model.T("web.appt.doneNote", phone)</p>
+            <a class="btn btn-outline" href="/">@Model.T("web.home")</a>
+        </div>
+    }
+    else
+    {
+        <ol class="steps" aria-label="@Model.T("web.appt.steps")">
+            <li class="@(step > 1 ? "done" : "now")"><span>1</span>@Model.T("web.appt.step1")</li>
+            <li class="@(step > 2 ? "done" : step == 2 ? "now" : "")"><span>2</span>@Model.T("web.appt.step2")</li>
+            <li class="@(step > 3 ? "done" : step == 3 ? "now" : "")"><span>3</span>@Model.T("web.appt.step3")</li>
+            <li class="@(step == 4 ? "now" : "")"><span>4</span>@Model.T("web.appt.step4")</li>
+        </ol>
+        @if (!string.IsNullOrEmpty(Model.Error)) { <div class="alert err" role="alert">@Model.Error</div> }
+        <div class="appt-grid">
+            <div class="appt-main">
+                <div class="panel">
+                    <h2><span class="num">1</span>@Model.T("web.appt.step1")</h2>
+                    <form method="get" action="/online-randevu" class="inline-form" data-autosubmit>
+                        <label class="sr" for="brans">@Model.T("web.appt.step1")</label>
+                        <select id="brans" name="brans" required>
+                            <option value="">@Model.T("web.appt.pickUnit")</option>
+                            @foreach (DataRow u in Model.Units.Rows) { <option value="@u["Id"]" selected="@(Model.Brans == (int)u["Id"])">@Model.Pick(u["NameTr"], u["NameEn"])</option> }
+                        </select>
+                        <button class="btn btn-navy js-hide" type="submit">@Model.T("web.appt.next")</button>
+                    </form>
+                </div>
+
+                @if (Model.Brans != null)
+                {
+                    <div class="panel">
+                        <h2><span class="num">2</span>@Model.T("web.appt.step2")</h2>
+                        @if (Model.Doctors == null || Model.Doctors.Rows.Count == 0) { <p class="muted">@Model.T("web.unit.noDoctors")</p> }
+                        <div class="pick-doctors">
+                        @foreach (DataRow d in Model.Doctors.Rows)
+                        {
+                            var sel = Model.Hekim == (int)d["Id"];
+                            <a class="pick-doc @(sel ? "sel" : "")" href="@Model.StepUrl(Model.Brans, (int)d["Id"])#saatler" aria-current="@(sel ? "true" : null)">
+                                <span class="doc-mono sm" aria-hidden="true">@Photos.Initials(d["FirstName"], d["LastName"])</span>
+                                <span><b>@d["AcademicTitle"] @d["FirstName"] @d["LastName"]</b><small>@Model.Pick(d["SpecTr"], d["SpecEn"])</small></span>
+                            </a>
+                        }
+                        </div>
+                    </div>
+                }
+
+                @if (Model.Hekim != null)
+                {
+                    <div class="panel" id="saatler">
+                        <h2><span class="num">3</span>@Model.T("web.appt.step3")</h2>
+                        <div class="days" role="list">
+                        @foreach (var d in Model.Days)
+                        {
+                            var sel = Model.Day == d.Day;
+                            if (d.Free == 0)
+                            {
+                                <span class="day off" role="listitem" title="@Model.T("web.appt.dayFull")"><small>@d.Day.ToString("ddd", Model.Culture)</small><b>@d.Day.Day</b><small>@d.Day.ToString("MMM", Model.Culture)</small></span>
+                            }
+                            else
+                            {
+                                <a class="day @(sel ? "sel" : "")" role="listitem" href="@Model.StepUrl(Model.Brans, Model.Hekim, d.Day)#saatler" aria-current="@(sel ? "true" : null)"><small>@d.Day.ToString("ddd", Model.Culture)</small><b>@d.Day.Day</b><small>@d.Day.ToString("MMM", Model.Culture)</small></a>
+                            }
+                        }
+                        </div>
+                        @if (Model.Day == null)
+                        {
+                            <p class="muted">@Model.T("web.appt.noDays", phone)</p>
+                        }
+                        else
+                        {
+                            <h3 class="day-title">@Model.Day.Value.ToString("d MMMM yyyy, dddd", Model.Culture)</h3>
+                            <div class="legend"><span class="lg free"></span>@Model.T("web.appt.legend.free")<span class="lg held"></span>@Model.T("web.appt.legend.held")<span class="lg taken"></span>@Model.T("web.appt.legend.taken")</div>
+                            @if (Model.Slots.Count == 0) { <p class="muted">@Model.T("web.appt.noSlots")</p> }
+                            <div class="slots">
+                            @foreach (var s in Model.Slots)
+                            {
+                                if (s.Available)
+                                {
+                                    var sel = Model.Selected?.StartLocal == s.StartLocal;
+                                    <a class="slot free @(sel ? "sel" : "")" href="@Model.StepUrl(Model.Brans, Model.Hekim, Model.Day, s.Label)#bilgiler" aria-current="@(sel ? "true" : null)">@s.Label</a>
+                                }
+                                else if (s.Held)
+                                {
+                                    <span class="slot held" title="@Model.T("web.appt.legend.held")">@s.Label</span>
+                                }
+                                else
+                                {
+                                    <span class="slot taken" title="@Model.T("web.appt.legend.taken")">@s.Label</span>
+                                }
+                            }
+                            </div>
+                        }
+                    </div>
+                }
+
+                @if (Model.Selected != null)
+                {
+                    <div class="panel" id="bilgiler">
+                        <h2><span class="num">4</span>@Model.T("web.appt.step4")</h2>
+                        <p class="muted">@Model.T("web.appt.formLead")</p>
+                        <form method="post" class="form-grid">
+                            <input type="hidden" name="brans" value="@Model.Brans" />
+                            <input type="hidden" name="hekim" value="@Model.Hekim" />
+                            <input type="hidden" name="gun" value="@Model.Gun" />
+                            <input type="hidden" name="saat" value="@Model.Saat" />
+                            <label>@Model.T("web.form.fullName")<input name="FullName" value="@Model.FullName" required maxlength="120" autocomplete="name" /></label>
+                            <label>@Model.T("web.form.phone")<input name="Phone" value="@Model.Phone" type="tel" required maxlength="20" placeholder="05xx xxx xx xx" autocomplete="tel" /></label>
+                            <label class="full">@Model.T("web.appt.note")<textarea name="Note" maxlength="500" rows="3">@Model.Note</textarea></label>
+                            <label class="check full"><input type="checkbox" name="Consent" value="true" required /> <span>@Model.T("web.form.consent") <a href="/sayfa/kvkk">@Model.T("web.footer.privacy")</a></span></label>
+                            <button class="btn btn-gold btn-lg full" type="submit">@Model.T("web.appt.submit")</button>
+                        </form>
+                    </div>
+                }
+            </div>
+            <aside class="appt-side">
+                <div class="panel summary-card">
+                    <h2>@Model.T("web.appt.summary")</h2>
+                    <dl class="summary">
+                        <div><dt>@Model.T("web.appt.step1")</dt><dd>@(Model.Unit != null ? Model.Pick(Model.Unit["NameTr"], Model.Unit["NameEn"]) : "—")</dd></div>
+                        <div><dt>@Model.T("web.appt.doctor")</dt><dd>@(Model.Doctor != null ? $"{Model.Doctor["AcademicTitle"]} {Model.Doctor["FirstName"]} {Model.Doctor["LastName"]}" : "—")</dd></div>
+                        <div><dt>@Model.T("web.appt.when")</dt><dd>@(Model.Selected != null ? Model.Selected.StartLocal.ToString("d MMMM yyyy, HH:mm", Model.Culture) : "—")</dd></div>
+                    </dl>
+                    <ol class="how">
+                        <li>@Model.T("web.appt.how1")</li>
+                        <li>@Model.T("web.appt.how2")</li>
+                        <li>@Model.T("web.appt.how3")</li>
+                    </ol>
+                </div>
+                <div class="panel help-card">
+                    <b>@Model.T("web.appt.helpTitle")</b>
+                    <a class="phone-big" href="tel:@(new string(phone.Where(char.IsDigit).ToArray()))">@phone</a>
+                    <a class="link-gold" href="/canli-sohbet" data-chat-open>@Model.T("web.chat.title") @Icons.Get("arrow")</a>
+                </div>
+            </aside>
+        </div>
+    }
+    </div>
+</section>

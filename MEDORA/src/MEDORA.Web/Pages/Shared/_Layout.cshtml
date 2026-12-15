@@ -1,0 +1,126 @@
+@{
+    var M = (MedoraPage)ViewContext.ViewData.Model;
+    var menu = M.Menu.Rows.Cast<DataRow>().ToList();
+    var top = menu.Where(r => r["ParentId"] == DBNull.Value).OrderBy(r => (int)r["SortOrder"]).ToList();
+    var path = Context.Request.Path.Value ?? "/";
+    var ret = Uri.EscapeDataString(M.ReturnUrl);
+    var phone = M.Setting("hospital.phone");
+    var tel = "tel:" + new string(phone.Where(char.IsDigit).ToArray());
+    var heroPage = ViewData["Hero"] as bool? == true;
+}
+<!DOCTYPE html>
+<html lang="@M.Lang" data-theme="@M.Theme">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(string.IsNullOrEmpty(M.PageTitle) ? M.HospitalName : M.PageTitle + " · " + M.HospitalName)</title>
+    <meta name="description" content="@M.SettingLang("hospital.slogan")" />
+    <meta name="theme-color" content="#0E1A2B" />
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="/css/site.css" asp-append-version="true" />
+</head>
+<body class="@(heroPage ? "has-hero" : "")">
+<a class="skip" href="#main">@M.T("web.skip")</a>
+<div class="topline">
+    <div class="wrap topline-in">
+        <span class="tl-item">@Icons.Get("pin")@M.Setting("hospital.address")</span>
+        <a class="tl-item" href="@tel">@Icons.Get("phone")@phone</a>
+        <span class="tl-item hide-sm">@Icons.Get("clock")@M.SettingLang("hospital.hours")</span>
+        <span class="tl-spacer"></span>
+        <a class="tl-link" href="/canli-sohbet" data-chat-open>@Icons.Get("chat")@M.T("web.chat.title")</a>
+        <nav class="lang-switch" aria-label="Dil / Language">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+            <a href="/dil/tr?r=@ret" lang="tr" class="@(M.IsEn ? "" : "on")" aria-current="@(M.IsEn ? "false" : "true")" title="Türkçe">TR</a>
+            <a href="/dil/en?r=@ret" lang="en" class="@(M.IsEn ? "on" : "")" aria-current="@(M.IsEn ? "true" : "false")" title="English">EN</a>
+        </nav>
+        <a class="tl-link" href="/tema?r=@ret" aria-label="@(M.Theme == "dark" ? M.T("web.theme.toLight") : M.T("web.theme.toDark"))" title="@(M.Theme == "dark" ? M.T("web.theme.toLight") : M.T("web.theme.toDark"))">
+            @if (M.Theme == "dark") { <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg> }
+            else { <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> }
+        </a>
+    </div>
+</div>
+<header class="hdr">
+    <div class="wrap hdr-in">
+        <a class="brand" href="/" aria-label="@M.HospitalName">
+            <img src="/logo" alt="" width="40" height="40" />
+            <span class="brand-text"><b>MEDORA</b><small>@(M.IsEn ? "HOSPITAL" : "HASTANESİ")</small></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainnav" data-nav-toggle>
+            <span class="sr">@M.T("web.menu")</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <nav id="mainnav" class="mainnav" aria-label="@M.T("web.menu")">
+            <ul>
+            @foreach (var item in top)
+            {
+                var url = (string)item["Url"];
+                var kids = menu.Where(r => r["ParentId"] != DBNull.Value && (int)r["ParentId"] == (int)item["Id"]).OrderBy(r => (int)r["SortOrder"]).ToList();
+                var active = url == "/" ? path == "/" : path.StartsWith(url.Split('?')[0]) || kids.Any(k => path.StartsWith((string)k["Url"]));
+                <li class="@(kids.Count > 0 ? "has-sub" : "")">
+                    <a href="@url" class="@(active ? "active" : "")" @(kids.Count > 0 ? "aria-haspopup=true" : "")>@M.Pick(item["LabelTr"], item["LabelEn"])</a>
+                    @if (kids.Count > 0)
+                    {
+                        <ul class="sub">
+                        @foreach (var k in kids) { <li><a href="@k["Url"]">@M.Pick(k["LabelTr"], k["LabelEn"])</a></li> }
+                        </ul>
+                    }
+                </li>
+            }
+            </ul>
+            <a class="btn btn-gold nav-cta" href="/online-randevu">@Icons.Get("calendar")@M.T("web.onlineAppointment")</a>
+        </nav>
+    </div>
+</header>
+@if (!string.IsNullOrEmpty(M.Flash)) { <div class="wrap flash"><div class="alert ok" role="status">@M.Flash</div></div> }
+@if (!string.IsNullOrEmpty(M.FlashError)) { <div class="wrap flash"><div class="alert err" role="alert">@M.FlashError</div></div> }
+<main id="main">
+@RenderBody()
+</main>
+<footer class="footer">
+    <div class="wrap footer-in">
+        <div class="f-brand">
+            <div class="brand light"><img src="/logo" alt="" width="40" height="40" /><span class="brand-text"><b>MEDORA</b><small>@(M.IsEn ? "HOSPITAL" : "HASTANESİ")</small></span></div>
+            <p class="f-slogan">@M.SettingLang("hospital.slogan")</p>
+            <ul class="f-contact">
+                <li>@Icons.Get("pin")<span>@M.Setting("hospital.address")</span></li>
+                <li>@Icons.Get("phone")<a href="@tel">@phone</a></li>
+                <li>@Icons.Get("mail")<a href="mailto:@M.Setting("hospital.email")">@M.Setting("hospital.email")</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>@M.T("web.footer.corporate")</h3>
+            <ul>
+            @foreach (var k in menu.Where(r => r["ParentId"] != DBNull.Value && top.Any(t => (int)t["Id"] == (int)r["ParentId"] && ((string)t["Url"]).StartsWith("/sayfa/hakkimizda"))).OrderBy(r => (int)r["SortOrder"])) { <li><a href="@k["Url"]">@M.Pick(k["LabelTr"], k["LabelEn"])</a></li> }
+            </ul>
+        </div>
+        <div>
+            <h3>@M.T("web.footer.patients")</h3>
+            <ul>
+                <li><a href="/online-randevu">@M.T("web.onlineAppointment")</a></li>
+                <li><a href="/birimler">@M.T("web.units.title")</a></li>
+                <li><a href="/doktorlar">@M.T("web.doctors.title")</a></li>
+                <li><a href="/sayfa/sss">@M.T("web.footer.faq")</a></li>
+                <li><a href="/sayfa/hasta-haklari">@M.T("web.footer.rights.patient")</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>@M.T("web.footer.links")</h3>
+            <ul>
+                <li><a href="/iletisim">@M.T("web.contact.title")</a></li>
+                <li><a href="/iletisim#geri-arama">@M.T("web.callback.title")</a></li>
+                <li><a href="/canli-sohbet" data-chat-open>@M.T("web.chat.title")</a></li>
+                <li><a href="/saglik-rehberi">@M.T("web.guide.title")</a></li>
+                <li><a href="/duyurular">@M.T("web.news.title")</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="wrap f-bottom">
+        <span>© @DateTime.Now.Year @M.HospitalName · @M.T("web.footer.rights")</span>
+        <a href="/sayfa/kvkk">@M.T("web.footer.privacy")</a>
+    </div>
+</footer>
+@if (path != "/canli-sohbet") { <partial name="_Chat" model="M" /> }
+<script src="/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("scripts", required: false)
+</body>
+</html>

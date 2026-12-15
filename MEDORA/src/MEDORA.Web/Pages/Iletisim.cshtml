@@ -1,0 +1,83 @@
+@page
+@model IletisimModel
+@{
+    var phone = Model.Setting("hospital.phone");
+    var tel = "tel:" + new string(phone.Where(char.IsDigit).ToArray());
+    var q = Model.Setting("hospital.mapQuery");
+    if (string.IsNullOrWhiteSpace(q)) q = Model.Setting("hospital.address");
+    var mapEmbed = "https://www.google.com/maps?q=" + Uri.EscapeDataString(q) + "&output=embed&hl=" + Model.Lang;
+    var mapLink = "https://www.google.com/maps/search/?api=1&query=" + Uri.EscapeDataString(q);
+}
+<section class="page-head">
+    <div class="wrap">
+        <nav class="crumbs"><a href="/">@Model.T("web.home")</a><span>/</span>@Model.PageTitle</nav>
+        <p class="eyebrow">@Model.T("web.contact.eyebrow")</p>
+        <h1>@Model.PageTitle</h1>
+        <p class="lead">@Model.T("web.contact.lead")</p>
+    </div>
+</section>
+<section class="section tight">
+    <div class="wrap">
+        <div class="info-cards">
+            <div class="info-card">@Icons.Get("pin")<b>@Model.T("web.contact.address")</b><span>@Model.Setting("hospital.address")</span><a class="link-gold" href="@mapLink" target="_blank" rel="noopener noreferrer">@Model.T("web.contact.directions") @Icons.Get("arrow")</a></div>
+            <div class="info-card">@Icons.Get("phone")<b>@Model.T("web.contact.phone")</b><a class="phone-big" href="@tel">@phone</a><span>@Model.SettingLang("hospital.hours")</span></div>
+            <div class="info-card">@Icons.Get("chat")<b>@Model.T("web.chat.title")</b><span>@Model.T("web.contact.chatText")</span><a class="link-gold" href="/canli-sohbet" data-chat-open>@Model.T("web.chat.start") @Icons.Get("arrow")</a></div>
+            <div class="info-card">@Icons.Get("mail")<b>@Model.T("web.contact.email")</b><a href="mailto:@Model.Setting("hospital.email")">@Model.Setting("hospital.email")</a><span>@Model.T("web.contact.emailText")</span></div>
+        </div>
+
+        <div class="contact-grid">
+            <div class="panel">
+                <p class="eyebrow">@Model.T("web.contact.formEyebrow")</p>
+                <h2>@Model.T("web.contact.formTitle")</h2>
+                <p class="muted">@Model.T("web.contact.formLead")</p>
+                @if (!string.IsNullOrEmpty(Model.Error)) { <div class="alert err" role="alert">@Model.Error</div> }
+                <form method="post" asp-page-handler="Contact" class="form-grid">
+                    <label>@Model.T("web.form.fullName")<input name="Name" value="@Model.Name" required maxlength="100" autocomplete="name" /></label>
+                    <label>@Model.T("web.contact.department")
+                        <select name="Department">
+                            @foreach (var d in IletisimModel.Departments) { <option value="@d" selected="@(Model.Department == d)">@Model.T("web.dept." + d)</option> }
+                        </select>
+                    </label>
+                    <label>@Model.T("web.form.email")<input name="Email" value="@Model.Email" type="email" maxlength="150" autocomplete="email" /></label>
+                    <label>@Model.T("web.form.phone")<input name="Phone" value="@Model.Phone" type="tel" maxlength="20" placeholder="05xx xxx xx xx" autocomplete="tel" /></label>
+                    <label class="full">@Model.T("web.contact.subject")<input name="Subject" value="@Model.Subject" required maxlength="150" /></label>
+                    <label class="full">@Model.T("web.contact.message")<textarea name="Message" required maxlength="2000" rows="5">@Model.Message</textarea></label>
+                    <p class="fine full">@Model.T("web.contact.reachHint")</p>
+                    <label class="check full"><input type="checkbox" name="Consent" value="true" required /> <span>@Model.T("web.form.consent") <a href="/sayfa/kvkk">@Model.T("web.footer.privacy")</a></span></label>
+                    <button class="btn btn-navy full" type="submit">@Model.T("web.contact.send")</button>
+                </form>
+            </div>
+            <div class="panel dark" id="geri-arama">
+                <p class="eyebrow light">@Model.T("web.callback.eyebrow")</p>
+                <h2>@Model.T("web.callback.title")</h2>
+                <p>@Model.T("web.callback.lead")</p>
+                @if (!string.IsNullOrEmpty(Model.CbError)) { <div class="alert err" role="alert">@Model.CbError</div> }
+                <form method="post" asp-page-handler="Callback" class="form-grid one">
+                    <label>@Model.T("web.form.fullName")<input name="CbName" value="@Model.CbName" required maxlength="100" autocomplete="name" /></label>
+                    <label>@Model.T("web.form.phone")<input name="CbPhone" value="@Model.CbPhone" type="tel" required maxlength="20" placeholder="05xx xxx xx xx" autocomplete="tel" /></label>
+                    <label>@Model.T("web.callback.topic")
+                        <select name="CbDepartment">
+                            @foreach (var d in IletisimModel.Departments) { <option value="@d" selected="@(Model.CbDepartment == d)">@Model.T("web.dept." + d)</option> }
+                        </select>
+                    </label>
+                    <label>@Model.T("web.callback.time")
+                        <select name="CbTime">
+                            @foreach (var t in IletisimModel.Times) { <option value="@t" selected="@(Model.CbTime == t)">@Model.T("web.time." + t)</option> }
+                        </select>
+                    </label>
+                    <label>@Model.T("web.callback.note")<textarea name="CbNote" maxlength="1000" rows="2">@Model.CbNote</textarea></label>
+                    <p class="fine light">@Model.T("web.form.privacy") <a href="/sayfa/kvkk">@Model.T("web.footer.privacy")</a></p>
+                    <button class="btn btn-gold" type="submit">@Model.T("web.callback.submit")</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="map-section" aria-label="@Model.T("web.contact.map")">
+    <iframe src="@mapEmbed" title="@Model.T("web.contact.map")" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map-card">
+        <b>@Model.HospitalName</b>
+        <span>@Model.Setting("hospital.address")</span>
+        <a class="btn btn-gold" href="@mapLink" target="_blank" rel="noopener noreferrer">@Icons.Get("pin")@Model.T("web.contact.directions")</a>
+    </div>
+</section>

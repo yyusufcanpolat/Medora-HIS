@@ -1,0 +1,7 @@
+@model MedoraPage
+<ul class="contact-list">
+    <li>@Icons.Get("pin")<span>@Model.Setting("hospital.address")</span></li>
+    <li>@Icons.Get("phone")<span>@Model.Setting("hospital.phone")</span></li>
+    <li>@Icons.Get("mail")<span>@Model.Setting("hospital.email")</span></li>
+    <li>@Icons.Get("clock")<span>@Model.SettingLang("hospital.hours")</span></li>
+</ul>
