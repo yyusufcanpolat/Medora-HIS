@@ -1,7 +1,7 @@
 # Derleme çıktıları
 bin/
 obj/
-app/
+/MEDORA/app/
 *.user
 .vs/
 # Çalışma verisi: şifreli dosyalar, anahtarlar, yedekler, gizli kullanıcı listesi
